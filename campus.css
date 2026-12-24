@@ -1,0 +1,31 @@
+#filters{gap:6px}
+#filters button{padding:7px 11px}
+#editor .sample{justify-self:start;color:var(--bright);font:14px var(--mono);text-decoration:underline;text-underline-offset:4px}
+.answer{padding:16px 18px;border:1px solid var(--low);background:var(--paper);border-left:5px solid var(--bright);border-radius:4px;overflow-wrap:anywhere}
+.answer small{font:12px var(--mono);text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.answer strong{display:block;margin:4px 0;font-size:23px;line-height:1.25;letter-spacing:-.6px;white-space:pre-wrap}
+.answer p{white-space:pre-wrap;font-size:14px}
+.gridOutput{overflow:auto;max-height:40vh;border:1px solid var(--low);border-radius:5px}
+.gridOutput table{width:100%;border-collapse:collapse;font:13px/1.45 var(--mono);text-align:left}
+.gridOutput th,.gridOutput td{padding:9px;white-space:pre;max-width:360px;white-space:pre-wrap;overflow-wrap:anywhere;min-width:72px}
+.gridOutput th{background:#143979;color:white;position:sticky;top:0}
+.gridOutput tr:nth-child(odd){background:var(--paper)}
+.campus textarea{font:14px/1.55 var(--mono)}
+.campus .hint{line-height:1.5}
+#editor .results .plotCanvas{max-height:none;width:100%;background:white}
+dialog.studio:has(.plotCanvas){width:min(800px,94%)}
+.plotCanvas[tabindex]{cursor:crosshair}
+.plotCanvas[tabindex]+.answer{font:15px/1.5 var(--mono);text-align:center}
+.campus del{color:#97203c;background:#ffe2e8}
+.campus ins{color:#085534;background:#bcf6d8}
+.savedItems{display:grid;gap:12px;min-width:0}
+.savedItems article{display:grid;gap:10px;padding:13px;border:1px solid var(--low);border-radius:5px;overflow-wrap:anywhere;background:var(--paper)}
+.savedItems article.done b{text-decoration:line-through;opacity:.65}
+.savedItems a{color:var(--bright)}
+.savedItems .row{gap:7px}
+.savedItems .action{padding:5px 9px;font-size:14px;background:var(--panel)}
+.reader{white-space:pre-wrap;overflow:auto;height:34vh;background:#0f1d3b;color:#fff;padding:20px 16px 22vh;font-size:24px;line-height:1.6;border-radius:6px;overflow-wrap:anywhere}
+.campus details{border-top:1px solid var(--low);padding:9px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px var(--mono)}
+.campus summary{font-weight:bold;cursor:pointer}
+@media(max-width:1130px){#filters button{font-size:13px;padding:7px 9px}}
+@media(max-width:680px){#filters{display:flex;flex-wrap:wrap;gap:5px}#filters button,#filters button[data-tab="Business"]{font-size:12px;padding:5px 9px;flex:1 0 auto}.answer strong{font-size:20px}.gridOutput td,.gridOutput th{font-size:12px;padding:6px;min-width:58px}.campus label{font-size:14px}}

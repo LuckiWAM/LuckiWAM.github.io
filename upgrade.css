@@ -1,0 +1,22 @@
+#content .learnHero{background:linear-gradient(116deg,#11368e,#145af4);border:2px solid var(--edge);border-radius:8px;color:white;padding:20px;display:grid;gap:10px}
+.learnHero strong{font-size:26px;letter-spacing:-.8px}
+.learnHero small{color:#e7f3ff;font:12px var(--mono);letter-spacing:1px}
+.learnHero p{font-size:15px;color:white;line-height:1.45;margin:0}
+#content .learnHero .action{background:#ffdb52;color:#0a1d48;border-color:#101e45;justify-self:start}
+.draftList{display:grid;gap:14px}
+.draftList article{padding:16px;border:1px solid var(--low);border-radius:7px;background:var(--paper);display:grid;gap:10px}
+.draftList article.skipped{opacity:.58}
+#content .draftList label:first-child{display:flex;align-items:center;gap:9px;color:var(--bright)}
+#content .draftList input[type=checkbox]{width:19px;height:19px;accent-color:var(--blue)}
+#editor .draftList textarea{resize:vertical;min-height:0;font:16px/1.35 Space,sans-serif;background:var(--panel)}
+.draftList details{font-size:13px;color:var(--muted)}
+.deckActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#content .deckActions button{flex:1 0 auto;width:auto}
+.deckActions b{flex-basis:100%}
+#editor.autoDeck .action:first-child{justify-self:start}
+#editor .results .wideResult{max-height:none;width:100%;background:white}
+dialog.studio:has(.wideResult),dialog.studio:has(.autoDeck){width:min(760px,94%)}
+#editor .gridOutput{min-width:0}
+.deckTools{border-top:1px solid var(--low);padding-top:12px;flex-wrap:wrap}
+#content .deckTools button{font-size:14px;padding:6px 10px}
+.studyDeck .row{flex-wrap:wrap}

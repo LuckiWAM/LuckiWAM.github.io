@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utility Station • LuckiWAM Industries</title>
+<meta name="description" content="201 free browser tools for PDFs, images, spreadsheets, studying and screen recording. Process your files locally and save repeatable workflows.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="canonical" href="https://luckiwam.me/">
+<meta name="theme-color" content="#1356ec">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/station.png" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/qrcode.js"></script>
+<link rel="stylesheet" href="directory.css">
+<script defer src="assets/lib/base.js"></script>
+<script defer src="app.js"></script>
+<script defer src="studio.js"></script>
+<script defer src="documents.js"></script>
+<script defer src="pictures.js"></script>
+<script defer src="utilities.js"></script>
+<script defer src="visual-tools.js"></script>
+<script defer src="page-tools.js"></script>
+<script defer src="data-tools.js"></script>
+<link rel="stylesheet" href="station.css">
+<script defer src="flagship.js"></script>
+<script defer src="editors.js"></script>
+<script defer src="connect.js"></script>
+<script defer src="station.js"></script>
+<link rel="stylesheet" href="campus.css">
+<script defer src="campus-catalog.js"></script>
+<script defer src="results.js"></script>
+<script defer src="campus.js"></script>
+<script defer src="college.js"></script>
+<script defer src="writing.js"></script>
+<script defer src="math-tools.js"></script>
+<script defer src="research.js"></script>
+<script defer src="academic-files.js"></script>
+<link rel="stylesheet" href="upgrade.css">
+<script defer src="autocards.js"></script>
+<script defer src="study.js"></script>
+<script defer src="extras-catalog.js"></script>
+<script defer src="learn-tools.js"></script>
+<script defer src="project-tools.js"></script>
+<script defer src="analysis-tools.js"></script>
+<script defer src="solver-tools.js"></script>
+<script defer src="print-tools.js"></script>
+<script defer src="design-tools.js"></script>
+<script defer src="office-tools.js"></script>
+<link rel="stylesheet" href="polish.css">
+<script defer src="discovery.js"></script>
+<link rel="stylesheet" href="more.css">
+<script defer src="new-catalog.js"></script>
+<script defer src="nutrition.js"></script>
+<script defer src="calories.js"></script>
+<script defer src="handles.js"></script>
+<script defer src="routines.js"></script>
+<script defer src="web-tools.js"></script>
+<script defer src="planner.js"></script>
+<script defer src="image-lab.js"></script>
+<script defer src="analysis-lab.js"></script>
+<script defer src="directory.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></symbol>
+<symbol id="rows" viewBox="0 0 24 24"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 8L22 6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<div class="brand"><img src="assets/mark.svg" alt="">LuckiWAM<span>Industries</span></div>
+<div class="spacer"></div>
+<span class="clock"><svg class="ico"><use href="#sun"/></svg><time id="time"></time></span>
+<button id="dash" aria-label="Dashboard"><svg class="ico"><use href="#grid"/></svg><span>Dashboard</span></button>
+<button id="about"><svg class="ico"><use href="#info"/></svg><span>About</span></button>
+<button class="square" id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="ico"><use href="#moon"/></svg></button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="online"><i></i> <span id="network">System online</span></div>
+<h1>Utility Station</h1>
+<p>201 free tools. Files processed on your device.</p>
+<div class="heroActions"><button id="choose"><svg class="ico" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Drop or choose files</button><button id="flows">Workflows <span>→</span></button></div>
+<button id="expand" aria-label="View station panorama" title="View station panorama"><svg class="ico"><use href="#zoom"/></svg></button>
+</section>
+<section hidden id="desk"></section>
+<div id="catalog">
+<div class="toolbar">
+<h2><img src="assets/folder.svg" alt="">Tool Directory</h2>
+<div class="spacer"></div>
+<label class="search"><svg class="ico"><use href="#glass"/></svg><input aria-label="Search tools" type="search" id="query" autocomplete="off" placeholder="Search 201 tools…"><kbd>/</kbd></label>
+<button class="square" id="shuffle" title="Random tool" aria-label="Random tool"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.1M16 16h.1M8 16h.1M16 8h.1M12 12h.1" stroke-width="3"/></svg></button><div class="switch"><button aria-label="Grid view" title="Grid view" aria-pressed="true"><svg class="ico"><use href="#grid"/></svg></button><button aria-label="List view" title="List view" aria-pressed="false"><svg class="ico"><use href="#rows"/></svg></button></div>
+</div>
+<nav id="filters" aria-label="Tool categories"></nav>
+<div id="matchSummary" hidden><span role="status" aria-live="polite"></span><button type="button">Clear search</button></div>
+<div id="tools"></div>
+<div hidden id="empty">No matching tools. <button>Clear search</button></div>
+<noscript>Please enable JavaScript to use the station.</noscript>
+</div>
+<div class="footlinks"><a href="tools/index.html">Tool guides</a><button id="offline">Offline & install</button><button id="consoleButton">_ Terminal</button></div>
+</main>
+<footer class="wrap"><span>© 2026 LuckiWAM Industries</span><button id="inbox"><svg class="ico"><use href="#mail"/></svg><span>1 unread message</span><i></i></button></footer>
+<dialog aria-labelledby="title"><div class="titlebar"><h2 id="title"></h2><button id="share" title="Copy link" aria-label="Copy link">Link</button><button aria-label="Close" id="close"><svg class="ico"><use href="#x"/></svg></button></div><div id="content"></div></dialog>
+</body>
+</html>
