@@ -50,7 +50,7 @@ customTools.meals=()=>{
   control.oninput=totals
   const actions=create('div',null,'row')
   actions.append(control,create('span','g'),actionButton('Remove',()=>{items.splice(items.indexOf(entry),1);row.remove();totals()}))
-  row.append(create('b',r[0]),actions);list.append(row);items.push(entry);totals()
+  row.append(create('b',r[0]),actions);list.append(row);window.stationCounts?.use('meals');items.push(entry);totals()
  }
  label.onsubmit=e=>{
   e.preventDefault()

@@ -95,14 +95,14 @@ customTools.deadlines=()=>{
     for(const task of list){
       const item=create('article',null,task.done?'done':'')
       const row=create('div',null,'row')
-      row.append(actionButton(task.done?'Reopen':'Complete',()=>{task.done=!task.done;render()}),actionButton('Remove',()=>{list.splice(list.indexOf(task),1);render()}))
+      row.append(actionButton(task.done?'Reopen':'Complete',()=>{window.stationCounts?.use('deadlines');task.done=!task.done;render()}),actionButton('Remove',()=>{window.stationCounts?.use('deadlines');list.splice(list.indexOf(task),1);render()}))
       item.append(create('b',task.task),create('small',(task.course?task.course+' • ':'')+task.due+(!task.done&&task.due<today()?' • Overdue':'')),row)
       box.append(item)
     }
     save('deadlines',JSON.stringify(list))
     if(read('deadlines')!==JSON.stringify(list))$('output').textContent+=' • Local storage unavailable'
   }
-  form.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(form));if(!v.task.trim())return;list.push({...v,done:false});form.reset();render()}
+  form.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(form));if(!v.task.trim())return;window.stationCounts?.use('deadlines');list.push({...v,done:false});form.reset();render()}
   render()
 }
 tool('teams','Build teams','Enter unique names. Optional experience ratings from 1–10 are distributed across teams. Unrated members default to 5. Run again to shuffle equal ratings.',

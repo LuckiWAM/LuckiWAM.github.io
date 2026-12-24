@@ -166,8 +166,10 @@ function launch(key,continuing=false){
   show(entry[1],'')
   entry[3]()
   toolOpened(key)
+  window.stationCounts?.open(key)
 }
 function exitTool(){
+  window.stationCounts?.close()
   currentFlow=null
   if(activeToolId&&location.hash==='#'+activeToolId)history.replaceState(null,'',location.href.split('#')[0])
   activeToolId=''
@@ -236,4 +238,5 @@ if(['relay','cut'].includes(story)||read('lab')==='yes')unlockLab()
 else drawDirectory()
 tick()
 startStation()
+window.stationCounts=window.initStationCounts?.()
 route()

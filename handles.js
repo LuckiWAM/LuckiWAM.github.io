@@ -56,7 +56,7 @@ customTools.handles=()=>{
   await Promise.all(tasks)
   if(current!==ctrl||!form.isConnected)return
   if(tasks.length)status.textContent='@'+name+' • '+found+' taken • '+missing+' without public matches • '+failed+' unconfirmed'
-  const download=create('a','Save results CSV','action')
+  window.stationCounts?.use('handles');const download=create('a','Save results CSV','action')
   const data=csvOut([['Username','Platform','Link','Status'],...rows.map(([p,url,r])=>[name,p,url,r.textContent])])
   download.href=URL.createObjectURL(blobOf(data,'text/csv'));download.download='username-check.csv'
   ctrl.signal.addEventListener('abort',()=>URL.revokeObjectURL(download.href),{once:true})

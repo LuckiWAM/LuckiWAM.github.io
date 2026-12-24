@@ -20,6 +20,12 @@ Open index.html in a modern desktop browser or serve the repository root with Gi
 
 Use / for directory search or Ctrl/Command + K for quick launch. Tools have hash links such as #merge. Starred tools appear at the top. Preferences, recent tools, story and timer state use local storage if available. User files and forms are held in memory, so download results before closing a tool. Closing a browser tab stops active processing.
 
+## Usage and privacy
+
+The deployed main directory sends only a fixed code for a visible page load, a tool opening, or the first use in that opening. A use is a successful tool run or a tool-specific action such as starting a timer. Running examples counts too. Tool IDs come from the public catalog. Local copies and offline loads skip reporting. Use the Usage & privacy link below the directory to opt out on this browser. The site also respects Global Privacy Control and Do Not Track.
+
+The analytics service runs separately on Netlify. It accepts no file data, input text, search terms, personal identifiers or results from the analytics code. The browser sends the origin, and Netlify handles ordinary web connection metadata. There are no analytics cookies or visitor IDs. A separate access key protects the aggregate report. Never place that key in the website, repository, downloads or a URL.
+
 ## AI Flashcards & Study Center
 
 Open #study or search for flashcards. Select Generate AI flashcards. Paste English notes or import a TXT, Markdown, DOCX, PPTX or text-based PDF. Run the example to see six plant biology cards.

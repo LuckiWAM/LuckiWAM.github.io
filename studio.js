@@ -178,6 +178,7 @@ function studio(id){
       ctx.status('Working…')
       if(config.accept!=null)check(ctx.files.length,'Choose a file first.')
       const status=await config.run(ctx,v)
+      if(form.isConnected)window.stationCounts?.use(id==='autodeck'?'study':id)
       if(exports.length>1&&exports.length<=100&&exports.reduce((n,f)=>n+f.blob.size,0)<80e6){
         const items=exports.slice()
         const all=actionButton('Download all '+items.length+' files as ZIP',async()=>{

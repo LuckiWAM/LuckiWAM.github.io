@@ -12,12 +12,12 @@ customTools.study=()=>{
   function commit(list){
     const json=JSON.stringify(list);save('decks',json)
     if(read('decks')!==json)return false
-    decks=list
+    window.stationCounts?.use('study');decks=list
     return true
   }
   function download(d){
     const a=create('a')
-    const text=d.cards.map(row=>row.map(x=>x.replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n')
+    window.stationCounts?.use('study');const text=d.cards.map(row=>row.map(x=>x.replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n')
     a.href=URL.createObjectURL(blobOf(text,'text/tab-separated-values;charset=utf-8'))
     a.download=(d.name.replace(/[\\/:*?"<>|]/g,'_').slice(0,65)||'deck')+'.tsv';a.click()
     setTimeout(()=>URL.revokeObjectURL(a.href),30000)
@@ -107,7 +107,7 @@ customTools.study=()=>{
   const norm=s=>s.normalize('NFKC').toLowerCase().trim().replace(/[’‘]/g,"'").replace(/[\u2010-\u2014]/g,'-').replace(/\s+/g,' ').replace(/[.!?]$/,'')
   const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
   function play(index,mode,subset){
-    const d=decks[index],cards=shuffle([...(subset||d.cards)]),wrong=[]
+    window.stationCounts?.use('study');const d=decks[index],cards=shuffle([...(subset||d.cards)]),wrong=[]
     const options=new Map(d.cards.map(([,a])=>[norm(a),a]))
     let i=0
     function next(){

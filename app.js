@@ -106,6 +106,7 @@ function qrTool(){
       canvas.hidden=false
       $('output').textContent=canvas.width+' × '+canvas.height+' px'
       button.disabled=false
+      window.stationCounts?.use('qr')
     }catch{ $('output').textContent='Try a shorter message.' }
   }
   input.oninput()
@@ -159,7 +160,7 @@ function imageTool(){
       ctx.fillRect(0,0,target.width,target.height)
       ctx.drawImage(source,0,0)
     }
-    download(target,filename+'.'+(format==='jpeg'?'jpg':format),'image/'+format,.93)
+    window.stationCounts?.use('image');download(target,filename+'.'+(format==='jpeg'?'jpg':format),'image/'+format,.93)
   }
 }
 function colorTool(){
@@ -180,7 +181,7 @@ function colorTool(){
       fresh.onclick=()=>copy(fresh,value)
     })
   }
-  swatch.oninput=refresh
+  swatch.oninput=()=>{window.stationCounts?.use('color');refresh()}
   refresh()
   loadImage(file=>{if(file) $('output').textContent='Tap the image to sample a pixel.'})
   canvas.onclick=e=>{
@@ -188,7 +189,7 @@ function colorTool(){
     const x=Math.floor((e.clientX-r.left)*canvas.width/r.width)
     const y=Math.floor((e.clientY-r.top)*canvas.height/r.height)
     const data=canvas.getContext('2d').getImageData(x,y,1,1).data
-    swatch.value='#'+Array.from(data.slice(0,3),n=>n.toString(16).padStart(2,'0')).join('')
+    window.stationCounts?.use('color');swatch.value='#'+Array.from(data.slice(0,3),n=>n.toString(16).padStart(2,'0')).join('')
     $('output').textContent='Opacity '+Math.round(data[3]*100/255)+'%'
     refresh()
   }
@@ -214,7 +215,7 @@ function textTool(){
   clean.onclick=()=>change(box.value.trim().replace(/[^\S\n]+/g,' ').replace(/ *\n */g,'\n'))
   undo.onclick=()=>{box.value=previous;undo.disabled=true;count()}
   copyText.onclick=()=>copy(copyText,box.value)
-  box.oninput=()=>{undo.disabled=true;count()}
+  box.oninput=()=>{if(box.value.trim())window.stationCounts?.use('text');undo.disabled=true;count()}
   count()
   box.focus()
 }
@@ -266,6 +267,7 @@ function timerTool(){
   $('#start').onclick=()=>{
     if(!remaining)remaining=duration*60
     deadline=deadline?0:Date.now()+remaining*1000
+    if(deadline)window.stationCounts?.use('timer')
     storeTimer()
   }
   tick()
@@ -315,7 +317,7 @@ function wheelTool(){
   draw()
   button.onclick=()=>{
     const winner=Math.floor(Math.random()*choices.length)
-    box.disabled=button.disabled=true
+    window.stationCounts?.use('wheel');box.disabled=button.disabled=true
     angle=Math.ceil(angle/360)*360+1800-winner*360/choices.length
     canvas.style.transform='rotate('+angle+'deg)'
     result.textContent='Spinning…'

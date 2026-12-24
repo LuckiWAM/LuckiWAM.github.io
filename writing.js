@@ -76,7 +76,7 @@ customTools.reference=()=>{
       }),actionButton('Remove',()=>{
         if(!confirm('Remove this source?'))return
         if(r===editing){form.reset();editing=null;form.querySelector('button').textContent='Save source'}
-        list.splice(list.indexOf(r),1);save('sources',JSON.stringify(list));draw()
+        window.stationCounts?.use('reference');list.splice(list.indexOf(r),1);save('sources',JSON.stringify(list));draw()
       }))
       article.append(title,create('small',r.tags),create('p',r.notes),buttons);box.append(article)
     }
@@ -87,7 +87,7 @@ customTools.reference=()=>{
     if(editing)list[list.indexOf(editing)]=record
     else list.unshift(record)
     editing=null;form.querySelector('button').textContent='Save source'
-    filter.value='';save('sources',JSON.stringify(list));form.reset();draw()
+    window.stationCounts?.use('reference');filter.value='';save('sources',JSON.stringify(list));form.reset();draw()
     if(read('sources')!==JSON.stringify(list))$('output').textContent='Local storage unavailable. Export the list before closing.'
   }
   filter.oninput=draw;draw()

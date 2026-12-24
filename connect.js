@@ -43,7 +43,7 @@ customTools.recorder=()=>{
         result.replaceChildren(link);status.textContent=total>=300e6?'Stopped at the 300 MB limit':'Recording ready'
       }
       stream.getVideoTracks()[0].onended=stop.onclick
-      recorder.start(1000)
+      recorder.start(1000);window.stationCounts?.use('recorder')
       player.hidden=true;player.pause();result.replaceChildren()
       hold.disabled=stop.disabled=false;hold.textContent='Pause'
       const update=()=>{status.textContent=(recorder.state==='paused'?'Paused':'Recording')+' • '+Math.floor((elapsed+(recorder.state==='recording'?Date.now()-started:0))/1000)+'s • '+sizeOf(total)+' / 300 MB'}
@@ -104,7 +104,7 @@ customTools.send=()=>{
               meta=packet
               status.textContent='Incoming file'
               stage.replaceChildren(create('p',String(meta.name).slice(0,255)+' • '+sizeOf(meta.size)),actionButton('Accept file',()=>{accepted=true;stage.replaceChildren();send('{"ready":true}')}),actionButton('Decline',()=>fail('Transfer declined.')))
-            }else if(sending&&confirmed&&packet.done){complete=true;status.textContent='File received on the other device.';clearTimeout(expiry);shutdown()}
+            }else if(sending&&confirmed&&packet.done){window.stationCounts?.use('send');complete=true;status.textContent='File received on the other device.';clearTimeout(expiry);shutdown()}
             return
           }
           if(!accepted||!(payload instanceof ArrayBuffer)||!payload.byteLength||count+payload.byteLength>meta.size)return fail('Unexpected file data.')
@@ -115,7 +115,7 @@ customTools.send=()=>{
             url=URL.createObjectURL(new Blob(pieces,{type:'application/octet-stream'}));pieces=[]
             const saveLink=create('a','↓ Save '+String(meta.name).slice(0,255),'action primary')
             saveLink.href=url;saveLink.download=String(meta.name).split(/[\\/]/).pop()||'transfer.bin'
-            result.append(saveLink);status.textContent='Received • '+sizeOf(count);send('{"done":true}')
+            window.stationCounts?.use('send');result.append(saveLink);status.textContent='Received • '+sizeOf(count);send('{"done":true}')
           }
         }
         const closed=()=>{if(!complete&&!dead)fail('Connection closed. Try pairing again.')}
